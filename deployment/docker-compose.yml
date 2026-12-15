@@ -1,0 +1,31 @@
+
+services:
+  mcp-server:
+    container_name: one-health-mcp-server
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+
+      NEO4J_URI: bolt://one-health-graphdb:7687
+      NEO4J_USERNAME: ${NEO4J_USERNAME}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD}
+
+      SPRING_DATASOURCE_URL: jdbc:postgresql://one-health-postgredb:5432/one_health
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+
+      MCP_SERVER_BEARER_TOKEN: ${MCP_SERVER_BEARER_TOKEN}
+
+    networks:
+      - one-health-network
+
+    restart: unless-stopped
+
+networks:
+  one-health-network:
+    external: true
+    name: one-health_one-health-network
