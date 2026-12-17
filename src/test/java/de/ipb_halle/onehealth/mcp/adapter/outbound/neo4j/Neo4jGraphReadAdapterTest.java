@@ -59,7 +59,7 @@ class Neo4jGraphReadAdapterTest {
 
         when(record.get("n")).thenReturn(nodeValue);
         when(nodeValue.asNode()).thenReturn(node);
-        when(node.labels()).thenReturn(List.of("Plant"));
+        when(node.labels()).thenReturn(List.of("Entity", "Plant"));
         when(node.get("OHUUID")).thenReturn(
                 org.neo4j.driver.Values.value("plant-123"));
         when(node.asMap()).thenReturn(Map.of("name", "Example Plant"));

@@ -64,7 +64,7 @@ public class Neo4jGraphReadAdapter implements GraphReadPort {
 
         try (Session session = driver.session()) {
             return session.executeRead(transaction -> transaction.run(FIND_NODES_QUERY, parameters)
-                    .list(record -> mapNode(record.get("n").asNode())));
+                    .list(record -> mapNode(record.get("n").asNode(), label)));
         }
     }
 
@@ -109,12 +109,21 @@ public class Neo4jGraphReadAdapter implements GraphReadPort {
     }
 
     private GraphNode mapNode(Node node) {
+        return mapNode(node, null);
+    }
 
-        String label = StreamSupport.stream(
+    private GraphNode mapNode(Node node, String preferredLabel) {
+
+        List<String> labels = StreamSupport.stream(
                 node.labels().spliterator(), false)
-                .sorted()
-                .findFirst()
-                .orElse("");
+                .toList();
+
+        String label = preferredLabel != null && labels.contains(preferredLabel)
+                ? preferredLabel
+                : labels.stream()
+                        .sorted()
+                        .findFirst()
+                        .orElse("");
 
         return new GraphNode(
                 node.get("OHUUID").asString(null),
