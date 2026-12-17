@@ -301,7 +301,6 @@ The server listens on port `8081`.
 
 - Java 21
 - Maven
-- Access to the required PostgreSQL and Neo4j instances
 - Required environment variables
 
 ### Run tests
